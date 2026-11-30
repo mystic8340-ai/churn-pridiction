@@ -2,8 +2,6 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
-import matplotlib.pyplot as plt
-import seaborn as sns
 from pathlib import Path
 
 st.set_page_config(
@@ -236,20 +234,13 @@ geo_dashboard['Exited'] = (
     geo_dashboard['Exited'] * 100
 )
 
-fig, ax = plt.subplots(figsize=(8, 5))
-
-sns.barplot(
-    data=geo_dashboard,
+st.bar_chart(
+    geo_dashboard,
     x='Geography',
     y='Exited',
-    ax=ax
+    x_label="Geography",
+    y_label="Churn Rate (%)"
 )
-
-ax.set_xlabel("Geography")
-ax.set_ylabel("Churn Rate (%)")
-ax.set_title("Churn Rate by Geography")
-
-st.pyplot(fig)
 st.header("👥 Churn by Age Group")
 
 age_dashboard = filtered_df.groupby(
@@ -261,20 +252,13 @@ age_dashboard['Exited'] = (
     age_dashboard['Exited'] * 100
 )
 
-fig, ax = plt.subplots(figsize=(8, 5))
-
-sns.barplot(
-    data=age_dashboard,
+st.bar_chart(
+    age_dashboard,
     x='Age_Group',
     y='Exited',
-    ax=ax
+    x_label="Age Group",
+    y_label="Churn Rate (%)"
 )
-
-ax.set_xlabel("Age Group")
-ax.set_ylabel("Churn Rate (%)")
-ax.set_title("Churn Rate by Age Group")
-
-st.pyplot(fig)
 st.header("📅 Churn by Tenure")
 
 tenure_dashboard = filtered_df.groupby(
@@ -286,20 +270,13 @@ tenure_dashboard['Exited'] = (
     tenure_dashboard['Exited'] * 100
 )
 
-fig, ax = plt.subplots(figsize=(8, 5))
-
-sns.barplot(
-    data=tenure_dashboard,
+st.bar_chart(
+    tenure_dashboard,
     x='Tenure_Group',
     y='Exited',
-    ax=ax
+    x_label="Tenure Group",
+    y_label="Churn Rate (%)"
 )
-
-ax.set_xlabel("Tenure Group")
-ax.set_ylabel("Churn Rate (%)")
-ax.set_title("Churn Rate by Tenure Group")
-
-st.pyplot(fig)
 st.header("💰 High-Value Customer Analysis")
 
 high_value_df = filtered_df[
@@ -331,23 +308,14 @@ if len(high_value_df) > 0:
 
     hv_geo['Exited'] = hv_geo['Exited'] * 100
 
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    sns.barplot(
-        data=hv_geo,
+    st.subheader('High-Value Customer Churn by Geography')
+    st.bar_chart(
+        hv_geo,
         x='Geography',
         y='Exited',
-        ax=ax
+        x_label="Geography",
+        y_label="Churn Rate (%)"
     )
-
-    ax.set_title(
-        'High-Value Customer Churn by Geography'
-    )
-
-    ax.set_xlabel('Geography')
-    ax.set_ylabel('Churn Rate (%)')
-
-    st.pyplot(fig)
     st.header("🔎 Customer Drill-Down")
 
 display_columns = [
@@ -389,17 +357,10 @@ engagement_dashboard['Status'] = (
     })
 )
 
-fig, ax = plt.subplots(figsize=(8, 5))
-
-sns.barplot(
-    data=engagement_dashboard,
+st.bar_chart(
+    engagement_dashboard,
     x='Status',
     y='Exited',
-    ax=ax
+    x_label="Customer Engagement",
+    y_label="Churn Rate (%)"
 )
-
-ax.set_xlabel("Customer Engagement")
-ax.set_ylabel("Churn Rate (%)")
-ax.set_title("Churn Rate: Active vs Inactive Customers")
-
-st.pyplot(fig)
